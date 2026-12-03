@@ -1,0 +1,118 @@
+{
+  "version": "0.2.0",
+  "name": "Map Room",
+  "mapView": {
+    "center": [-40, 32],
+    "zoom": 2.1,
+    "bearing": 0,
+    "pitch": 0
+  },
+  "basemapStyleUrl": "https://tiles.openfreemap.org/styles/dark",
+  "basemapVisible": true,
+  "basemapOpacity": 1,
+  "layers": [
+    {
+      "id": "satellite-imagery",
+      "name": "Satellite imagery",
+      "type": "wmts",
+      "visible": true,
+      "opacity": 0.55,
+      "source": {
+        "type": "raster",
+        "tiles": [
+          "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/119/{z}/{y}/{x}"
+        ],
+        "tileSize": 256,
+        "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/119/{z}/{y}/{x}"
+      },
+      "style": {
+        "minZoom": 0,
+        "maxZoom": 24
+      }
+    },
+    {
+      "id": "terrain-hillshade",
+      "name": "Terrain relief",
+      "type": "wmts",
+      "visible": false,
+      "opacity": 0.6,
+      "source": {
+        "type": "raster",
+        "tiles": [
+          "https://services.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}"
+        ],
+        "tileSize": 256,
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}"
+      },
+      "style": {
+        "minZoom": 0,
+        "maxZoom": 16
+      }
+    },
+    {
+      "id": "world-population",
+      "name": "World population",
+      "type": "geojson",
+      "visible": true,
+      "opacity": 1,
+      "source": {
+        "type": "geojson",
+        "url": "https://raw.githubusercontent.com/MinnPost/simple-map-d3/master/example-data/world-population.geo.json"
+      },
+      "style": {
+        "minZoom": 0,
+        "maxZoom": 24,
+        "fillColor": "#F5F5F5",
+        "fillOpacity": 0.18,
+        "strokeColor": "#F5F5F5",
+        "strokeOpacity": 0.85,
+        "strokeWidth": 0.6,
+        "strokeWidthUnit": "pixels"
+      }
+    },
+    {
+      "id": "places",
+      "name": "Places",
+      "type": "geojson",
+      "visible": true,
+      "opacity": 1,
+      "source": {
+        "type": "geojson",
+        "url": "https://assets.geolibre.app/data/places.geojson"
+      },
+      "style": {
+        "minZoom": 0,
+        "maxZoom": 24,
+        "fillColor": "#F5F5F5",
+        "fillOpacity": 0.9,
+        "strokeColor": "#0A0A0A",
+        "strokeOpacity": 1,
+        "strokeWidth": 1,
+        "strokeWidthUnit": "pixels",
+        "circleRadius": 6
+      }
+    },
+    {
+      "id": "live-earthquakes",
+      "name": "Live earthquakes (today)",
+      "type": "geojson",
+      "visible": true,
+      "opacity": 0.9,
+      "source": {
+        "type": "geojson",
+        "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson"
+      },
+      "style": {
+        "minZoom": 0,
+        "maxZoom": 24,
+        "fillColor": "#F5A524",
+        "fillOpacity": 0.85,
+        "strokeColor": "#0A0A0A",
+        "strokeOpacity": 0.6,
+        "strokeWidth": 0.8,
+        "strokeWidthUnit": "pixels",
+        "circleRadius": 4
+      }
+    }
+  ]
+}

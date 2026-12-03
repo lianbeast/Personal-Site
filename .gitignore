@@ -5,3 +5,13 @@ dist
 # recorder scratch frames — a crashed/aborted run must never be committed
 public/previews/.frames/
 .impeccable/
+
+# Local tool scratch, never part of the site. .taste-skill holds a full Chrome
+# profile from browser-check runs (cache, cookies, IndexedDB — ~350 MB), shots
+# holds raw screenshot dumps. Both are regenerated, neither is a source file.
+.taste-skill/
+shots/
+
+# graphify's generated knowledge graph. The tool rewrites it on every run; the
+# inputs are the source tree and graphify's own config.
+graphify-out/

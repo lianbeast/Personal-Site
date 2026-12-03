@@ -67,6 +67,8 @@ export function MapRoomSection() {
               GeoLibre
             </a>
             . Pan, zoom, style layers, and run 1,000+ geoprocessing tools &mdash; all local, nothing leaves your machine.
+            {' '}Today's earthquakes load live from USGS; switch on <em>Terrain relief</em> to
+            drape hillshade under the population outlines.
           </p>
         </ScrollReveal>
       </div>

@@ -6,6 +6,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Lian Beast — builder, dreamer, explorer. Interactive web experiences, geospatial tools, and open source projects." />
     <meta name="theme-color" content="#0A0A0A" />
+    <script>
+      // Single Page Apps for GitHub Pages (part 2 of 2).
+      // Pages has no rewrite rules, so the generated 404.html rewrote the
+      // requested path into the query: /Personal-Site/work -> ?/work. Put the
+      // path back before React Router reads the URL, or a deep link renders
+      // the home scene instead of the requested page.
+      // A real query string (?ref=...) never starts with "/", so it passes
+      // through untouched. replaceState, not replace: the document is already
+      // the right one, so this must not cost a second boot.
+      ;(function (w) {
+        var l = w.location
+        var q = l.search.slice(1)
+        if (q.charAt(0) !== '/') return
+        var decoded = q
+          .split('&')
+          .map(function (s) { return s.replace(/~and~/g, '&') })
+          .join('?')
+        w.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash)
+      })(window)
+    </script>
     <link rel="canonical" href="https://lianbeast.github.io/Personal-Site/" />
     <meta property="og:title" content="Lian Beast" />
     <meta property="og:description" content="Builder · Dreamer · Explorer. Interactive web experiences, geospatial tools, and open source projects." />

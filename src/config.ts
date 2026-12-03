@@ -143,39 +143,44 @@ export const site = {
 
   geolibre: {
     embedBase: 'https://web.geolibre.app',
-    // Shared project from GeoLibre's Project → Share
-    // (e.g. https://share.geolibre.app/<you>/<project>.geolibre.json).
-    // When set, the embed loads THIS instead of the raw datasets below —
-    // layers, styles, basemaps and display plugins all come from the project.
-    projectUrl: '',
+    // Shared project from GeoLibre's Project → Share, or any public
+    // .geolibre.json on a CORS-enabled host (GitHub Pages sends
+    // `access-control-allow-origin: *`). When set, the embed loads THIS
+    // instead of the raw datasets below — layers, styles, basemap, display
+    // plugins and the saved map view all come from the project.
+    //
+    // This one ships with the site (public/map-room.geolibre.json) so the
+    // Map Room can show wide-extent layers: a project carries its own saved
+    // view, which is the only way to keep a global or raster layer legible —
+    // the ?data= fallback below fits the camera to the combined extent of its
+    // layers and a wide layer captures that fit. Edit the JSON to curate the
+    // layers; no rebuild of the React app is needed beyond a deploy.
+    projectUrl: 'https://lianbeast.github.io/Personal-Site/map-room.geolibre.json',
     // Fallback: stacked raw datasets (repeated data= params; style must sit
     // at the SAME position as its dataset, empty '' = default styling).
     // All URLs need CORS; PMTiles/COG also need HTTP byte-range support.
+    //
+    // One constraint drives this list: GeoLibre fits the camera ONCE, to the
+    // combined extent of every entry. A single wide-extent layer therefore wins
+    // the fit for all of them and every smaller layer becomes sub-pixel, which
+    // reads as "the layers are broken". An explicit ?lat/?lon/?zoom does not
+    // rescue it — the post-load fit overrides the view.
+    //
+    // Measured for this stack:
+    //   parks/routes/places ZIP alone  -> zoom 6.76, ~680 km   (legible)
+    //   DEM COG alone                  -> zoom 9.57, ~90 km    (legible)
+    //   ZIP + DEM                      -> zoom 3.74, ~5,400 km (US-scale, lost)
+    //   world population + H3 parquet  -> zoom 0.61, ~63,000 km (whole globe)
+    //
+    // The ZIP expands to three separately styled layers (parks, routes, places),
+    // so it is the one entry that is both multi-layer and legible. It is unused
+    // while `projectUrl` above is set; it is what the embed falls back to if you
+    // clear that, so it must stay a stack the fit can handle.
     datasets: [
       {
-        label: 'World population',
-        url: 'https://raw.githubusercontent.com/MinnPost/simple-map-d3/master/example-data/world-population.geo.json',
-        style: '',
-      },
-      {
-        label: 'Places (GeoLibre sample)',
-        url: 'https://assets.geolibre.app/data/places.geojson',
-        style: 'https://assets.geolibre.app/data/sample.style.json',
-      },
-      {
-        label: 'Multi-layer sample (parks + counties)',
+        label: 'Parks, routes and places',
         url: 'https://assets.geolibre.app/data/multiple-layers.zip',
         style: 'https://assets.geolibre.app/data/multiple-layers.style.json',
-      },
-      {
-        label: 'Building count (H3, GeoParquet)',
-        url: 'https://data.source.coop/giswqs/opengeos/building_count_h3.parquet',
-        style: 'https://assets.geolibre.app/data/sample.style.json',
-      },
-      {
-        label: 'Digital elevation model (COG)',
-        url: 'https://data.source.coop/giswqs/opengeos/dem.tif',
-        style: 'https://assets.geolibre.app/data/dem.style.json',
       },
     ],
     embedParams: '&layout=compact&panels=collapsed',

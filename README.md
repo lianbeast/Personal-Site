@@ -22,8 +22,10 @@ and no network data on the critical path.
 - **Live GitHub projects.** Most recently pushed public repos, pulled from the
   GitHub API. Falls back to a curated static list on failure — the page never
   depends on it rendering.
-- **Map Room.** GeoLibre embedded with map-only chrome, pan and zoom, 1,000+
-  geoprocessing tools, everything running locally in the browser.
+- **Map Room.** GeoLibre embedded with compact chrome, opening a curated
+  project (`public/map-room.geolibre.json`): satellite imagery, world population
+  boundaries and place markers, framed on a saved globe view. Pan, zoom,
+  restyle layers and run 1,000+ geoprocessing tools, all local in the browser.
 - **Custom cursor.** A white ring that grows to 80px over interactive
   elements, trailing a six-node ribbon that blooms with pointer speed. Plain
   CSS transforms, no WebGL, no new dependency.
@@ -83,8 +85,12 @@ an `@theme` block in `index.css`), Framer `motion` for section reveals and
 ```bash
 npm install
 npm run dev        # local dev server
-npm run build      # typecheck + production build
+npm run build      # typecheck + validate the Map Room project + production build
 npm run preview    # serve the production build
+npm run check:map  # validate public/map-room.geolibre.json, then fetch each
+                   # layer URL and parse the GeoJSON ones
+                   # (--offline skips the network; --strict-network also fails
+                   #  on transient errors instead of warning)
 ```
 
 To record the GIF locally: `npm run record:preview -- http://localhost:4173/`
